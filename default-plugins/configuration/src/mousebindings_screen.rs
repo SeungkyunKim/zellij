@@ -195,7 +195,7 @@ fn entry_actions(entry: &MousebindingEntry) -> Vec<String> {
     }
 }
 
-const EVERY_MODE: [InputMode; 14] = [
+const EVERY_MODE: [InputMode; 15] = [
     InputMode::Normal,
     InputMode::Locked,
     InputMode::Resize,
@@ -210,6 +210,7 @@ const EVERY_MODE: [InputMode; 14] = [
     InputMode::Move,
     InputMode::Prompt,
     InputMode::Tmux,
+    InputMode::Visual,
 ];
 
 fn same_binding(first: &MousebindingEntry, second: &MousebindingEntry) -> bool {

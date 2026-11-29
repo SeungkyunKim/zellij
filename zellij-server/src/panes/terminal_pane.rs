@@ -20,6 +20,7 @@ use std::fmt::Debug;
 use std::rc::Rc;
 use std::time::{self, Instant};
 use zellij_utils::data::PaneContents;
+use zellij_utils::input::actions::VisualModeCommand;
 use zellij_utils::input::command::RunCommand;
 use zellij_utils::input::mouse::{MouseEvent, MouseEventType};
 use zellij_utils::pane_size::Offset;
@@ -835,6 +836,18 @@ impl Pane for TerminalPane {
         if self.grid.select_command_at_scroll_position() {
             self.set_should_render(true);
         }
+    }
+    fn visual_mode_enter(&mut self, _client_id: ClientId) {
+        self.grid.visual_mode_enter();
+        self.set_should_render(true);
+    }
+    fn visual_mode_exit(&mut self, _client_id: ClientId) {
+        self.grid.visual_mode_exit();
+        self.set_should_render(true);
+    }
+    fn visual_mode_command(&mut self, command: VisualModeCommand, _client_id: ClientId) {
+        self.grid.visual_mode_command(command);
+        self.set_should_render(true);
     }
     fn copy_last_command_output(&mut self) -> Option<String> {
         let (output, start, end) = self.grid.last_completed_command_output()?;

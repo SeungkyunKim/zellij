@@ -92,6 +92,7 @@ fn get_keys_and_hints(mi: &ModeInfo) -> Vec<(String, String, Vec<KeyWithModifier
     use Direction as Dir;
     use actions::SearchDirection as SDir;
     use actions::SearchOption as SOpt;
+    use actions::VisualModeCommand as VMC;
 
     let mut old_keymap = mi.get_mode_keybinds();
     let s = |string: &str| string.to_string();
@@ -207,6 +208,8 @@ fn get_keys_and_hints(mi: &ModeInfo) -> Vec<(String, String, Vec<KeyWithModifier
             action_key_group(&km, &[&[Action::HalfPageScrollDown], &[Action::HalfPageScrollUp]])),
         (s("Edit scrollback in default editor"), s("Edit"),
             action_key(&km, &[Action::EditScrollback { ansi: false }, TO_NORMAL])),
+        (s("Select text with the keyboard"), s("Visual"),
+            action_key(&km, &[A::SwitchToMode{input_mode: IM::Visual}])),
         (s("Select pane"), s("Select"), to_normal_key),
     ]} else if mi.mode == IM::EnterSearch { vec![
         (s("When done"), s("Done"), action_key(&km, &[A::SwitchToMode{input_mode: IM::Search}])),
@@ -260,6 +263,33 @@ fn get_keys_and_hints(mi: &ModeInfo) -> Vec<(String, String, Vec<KeyWithModifier
         (s("Previous Tab"), s("Previous"), action_key(&km, &[A::GoToPreviousTab, TO_NORMAL])),
         (s("Next Tab"), s("Next"), action_key(&km, &[A::GoToNextTab, TO_NORMAL])),
         (s("Select pane"), s("Select"), to_normal_key),
+    ]} else if mi.mode == IM::Visual { vec![
+        (s("Move cursor"), s("Move"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::Left}], &[A::VisualMode{command: VMC::Down}],
+            &[A::VisualMode{command: VMC::Up}], &[A::VisualMode{command: VMC::Right}]])),
+        (s("Move by word"), s("Word"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::WordForward}], &[A::VisualMode{command: VMC::WordBackward}],
+            &[A::VisualMode{command: VMC::WordEnd}]])),
+        (s("Start/end of line"), s("Line edge"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::LineStart}], &[A::VisualMode{command: VMC::LineEnd}],
+            &[A::VisualMode{command: VMC::FirstNonBlank}]])),
+        (s("Top/bottom"), s("Top/bottom"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::Top}], &[A::VisualMode{command: VMC::Bottom}]])),
+        (s("Scroll page"), s("Page"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::PageDown}], &[A::VisualMode{command: VMC::PageUp}],
+            &[A::VisualMode{command: VMC::HalfPageDown}], &[A::VisualMode{command: VMC::HalfPageUp}]])),
+        (s("Next/previous search result"), s("Search"), action_key_group(&km, &[
+            &[A::VisualMode{command: VMC::SearchNext}], &[A::VisualMode{command: VMC::SearchPrevious}]])),
+        (s("Select characters"), s("Select"),
+            action_key(&km, &[A::VisualMode{command: VMC::ToggleVisualChar}])),
+        (s("Select lines"), s("Lines"),
+            action_key(&km, &[A::VisualMode{command: VMC::ToggleVisualLine}])),
+        (s("Select word"), s("Word"),
+            action_key(&km, &[A::VisualMode{command: VMC::SelectWord}])),
+        (s("Copy selection"), s("Copy"),
+            action_key(&km, &[A::VisualMode{command: VMC::Yank}, TO_NORMAL])),
+        (s("Back to scroll mode"), s("Back"),
+            action_key(&km, &[A::SwitchToMode{input_mode: IM::Scroll}])),
     ]} else if matches!(mi.mode, IM::RenamePane | IM::RenameTab | IM::RenameSession) { vec![
         (s("When done"), s("Done"), to_normal_key),
         (s("Select pane"), s("Select"), action_key_group(&km, &[

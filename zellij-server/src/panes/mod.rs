@@ -16,6 +16,7 @@ mod plugin_pane;
 mod search;
 pub mod terminal_pane;
 mod tiled_panes;
+mod visual;
 
 pub use active_panes::*;
 pub use alacritty_functions::*;

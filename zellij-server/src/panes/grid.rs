@@ -1061,6 +1061,11 @@ pub struct Grid {
     pub osc7_payload: Option<String>,
     pub shell_reports: crate::attention::signals::ShellReportState,
     unseen_output_mark: Option<(usize, usize)>,
+    /// The cursor of the keyboard driven selection (`InputMode::Visual`), in viewport coordinates
+    pub(crate) visual_cursor: Option<Position>,
+    pub(crate) visual_kind: Option<super::visual::VisualSelectionKind>,
+    /// The column at which the keyboard driven selection was started (its line moves with scrolling)
+    pub(crate) visual_anchor_column: usize,
 }
 
 impl Grid {
@@ -1446,6 +1451,9 @@ impl Grid {
             osc7_payload: None,
             shell_reports: Default::default(),
             unseen_output_mark: None,
+            visual_cursor: None,
+            visual_kind: None,
+            visual_anchor_column: 0,
         }
     }
     pub fn set_selection_options(&mut self, osc133_command_selection: bool, word_separators: &str) {
@@ -2439,11 +2447,19 @@ impl Grid {
     /// bounds) so that the host terminal can position the cursor for IME even
     /// when the app has hidden it. The bool is true when the cursor is visible.
     pub fn cursor_coordinates(&self) -> Option<(usize, usize, bool)> {
+        if let Some(visual_cursor) = self.visual_cursor {
+            // in visual mode, the cursor is the one the user moves around with the keyboard
+            return Some((visual_cursor.column.0, visual_cursor.line.0 as usize, true));
+        }
         if self.cursor.x >= self.width || self.cursor.y >= self.height {
             None
         } else {
             Some((self.cursor.x, self.cursor.y, !self.cursor_is_hidden))
         }
+    }
+    /// The position of the cursor of the terminal itself (column, line)
+    pub(crate) fn terminal_cursor_position(&self) -> (usize, usize) {
+        (self.cursor.x, self.cursor.y)
     }
     pub fn is_mid_frame(&self) -> bool {
         self.lock_renders
@@ -4296,7 +4312,11 @@ impl Grid {
         exit_codes
     }
 
-    fn update_selected_lines(&mut self, old_selection: &Selection, new_selection: &Selection) {
+    pub(crate) fn update_selected_lines(
+        &mut self,
+        old_selection: &Selection,
+        new_selection: &Selection,
+    ) {
         for l in old_selection.diff(new_selection, self.height) {
             self.output_buffer.update_line(l as usize);
         }

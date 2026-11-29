@@ -241,7 +241,7 @@ pub fn short_action_text(text: &str) -> String {
 }
 
 pub fn mode_label(value: &str) -> Option<&'static str> {
-    const LABELS: [&str; 14] = [
+    const LABELS: [&str; 15] = [
         "Normal",
         "Locked",
         "Pane",
@@ -256,6 +256,7 @@ pub fn mode_label(value: &str) -> Option<&'static str> {
         "RenameSession",
         "Session",
         "Tmux",
+        "Visual",
     ];
     LABELS
         .iter()

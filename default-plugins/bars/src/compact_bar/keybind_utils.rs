@@ -630,6 +630,97 @@ impl KeybindProcessor {
                         )
                     },
                     |action: &Action| matches!(action, Action::EditScrollback { .. }),
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::SwitchToMode {
+                                input_mode: InputMode::Visual
+                            }
+                        )
+                    },
+                ];
+                Self::find_predetermined_actions(mode_info, mode, ordered_predicates)
+            },
+            InputMode::Visual => {
+                let ordered_predicates = vec![
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::Left
+                                    | actions::VisualModeCommand::Right
+                                    | actions::VisualModeCommand::Up
+                                    | actions::VisualModeCommand::Down
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::WordForward
+                                    | actions::VisualModeCommand::WordBackward
+                                    | actions::VisualModeCommand::WordEnd
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::LineStart
+                                    | actions::VisualModeCommand::LineEnd
+                                    | actions::VisualModeCommand::FirstNonBlank
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::Top
+                                    | actions::VisualModeCommand::Bottom
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::PageUp
+                                    | actions::VisualModeCommand::PageDown
+                                    | actions::VisualModeCommand::HalfPageUp
+                                    | actions::VisualModeCommand::HalfPageDown
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::SearchNext
+                                    | actions::VisualModeCommand::SearchPrevious
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::ToggleVisualChar
+                                    | actions::VisualModeCommand::ToggleVisualLine
+                                    | actions::VisualModeCommand::SelectWord
+                            }
+                        )
+                    },
+                    |action: &Action| {
+                        matches!(
+                            action,
+                            Action::VisualMode {
+                                command: actions::VisualModeCommand::Yank
+                            }
+                        )
+                    },
                 ];
                 Self::find_predetermined_actions(mode_info, mode, ordered_predicates)
             },

@@ -5,7 +5,7 @@ use crate::data::{
     LayoutInfo, LayoutMetadata, LineStyle, NewPanePlacement, OriginatingPlugin, PaneId, PluginTag,
     Resize, WebSharing,
 };
-use crate::input::actions::{Action, SearchDirection, SearchOption};
+use crate::input::actions::{Action, SearchDirection, SearchOption, VisualModeCommand};
 use crate::input::cli_assets::CliAssets;
 use crate::input::command::{OpenFilePayload, RunCommand, RunCommandAction};
 use crate::input::layout::{
@@ -1123,6 +1123,21 @@ fn test_client_messages() {
         client_id: Some(100),
         is_cli_client: true,
     });
+    for command in [
+        VisualModeCommand::Left,
+        VisualModeCommand::WordBackward,
+        VisualModeCommand::FirstNonBlank,
+        VisualModeCommand::SearchPrevious,
+        VisualModeCommand::ToggleVisualLine,
+        VisualModeCommand::Yank,
+    ] {
+        test_client_roundtrip!(ClientToServerMsg::Action {
+            action: Action::VisualMode { command },
+            terminal_id: Some(1),
+            client_id: Some(100),
+            is_cli_client: true,
+        });
+    }
     test_client_roundtrip!(ClientToServerMsg::Action {
         action: Action::ScrollUpAt {
             position: Position::new(0, 0),

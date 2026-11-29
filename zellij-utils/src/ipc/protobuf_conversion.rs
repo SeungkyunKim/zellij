@@ -1653,6 +1653,7 @@ impl From<crate::input::actions::Action>
             UndoRenameTabAction,
             // Tab-targeting
             UndoRenameTabByTabIdAction,
+            VisualModeAction,
             WaitForPaneExitAction,
             WatchPaneAction,
             WatchPaneByPaneIdAction,
@@ -2272,6 +2273,11 @@ impl From<crate::input::actions::Action>
             crate::input::actions::Action::SearchToggleOption { option } => {
                 ActionType::SearchToggleOption(SearchToggleOptionAction {
                     option: search_option_to_proto_i32(option),
+                })
+            },
+            crate::input::actions::Action::VisualMode { command } => {
+                ActionType::VisualMode(VisualModeAction {
+                    command: command.as_str().to_owned(),
                 })
             },
             crate::input::actions::Action::ToggleMouseMode => {
@@ -3377,6 +3383,14 @@ impl TryFrom<crate::client_server_contract::client_server_contract::Action>
                     option: proto_i32_to_search_option(search_toggle_action.option)?,
                 })
             },
+            ActionType::VisualMode(visual_mode_action) => {
+                Ok(crate::input::actions::Action::VisualMode {
+                    command: visual_mode_action
+                        .command
+                        .parse()
+                        .map_err(|e: String| anyhow!(e))?,
+                })
+            },
             ActionType::ToggleMouseMode(_) => Ok(crate::input::actions::Action::ToggleMouseMode),
             ActionType::PreviousSwapLayout(_) => {
                 Ok(crate::input::actions::Action::PreviousSwapLayout)
@@ -4241,6 +4255,7 @@ fn input_mode_to_proto_i32(mode: InputMode) -> i32 {
         InputMode::Prompt => ProtoInputMode::Prompt as i32,
         InputMode::Tmux => ProtoInputMode::Tmux as i32,
         InputMode::RenameSession => ProtoInputMode::RenameSession as i32,
+        InputMode::Visual => ProtoInputMode::Visual as i32,
     }
 }
 
@@ -4261,6 +4276,7 @@ fn proto_i32_to_input_mode(i: i32) -> Result<InputMode> {
         Some(ProtoInputMode::Prompt) => Ok(InputMode::Prompt),
         Some(ProtoInputMode::Tmux) => Ok(InputMode::Tmux),
         Some(ProtoInputMode::RenameSession) => Ok(InputMode::RenameSession),
+        Some(ProtoInputMode::Visual) => Ok(InputMode::Visual),
         _ => Err(anyhow!("Invalid InputMode value: {}", i)),
     }
 }

@@ -39,6 +39,14 @@ pub enum ActionType {
     ToggleStackListOrientation,
     ToggleBars,
     ShowBars,
+    VisualMoveCursor,
+    VisualMoveByWord,
+    VisualLineEdge,
+    VisualTopOrBottom,
+    VisualScrollPage,
+    VisualSearchResult,
+    VisualSelect,
+    VisualCopy,
     Other(String),
 }
 
@@ -81,6 +89,9 @@ impl ActionType {
             ActionType::SwitchToMode(input_mode) if input_mode == &InputMode::Normal => {
                 "Unlock".to_string()
             },
+            ActionType::SwitchToMode(input_mode) if input_mode == &InputMode::Visual => {
+                "Select text".to_string()
+            },
             ActionType::SwitchToMode(input_mode) => format!("{:?}", input_mode),
             ActionType::TogglePaneEmbedOrFloating => "Float or embed".to_string(),
             ActionType::NewStackedPane => "New stacked pane".to_string(),
@@ -101,6 +112,14 @@ impl ActionType {
             },
             ActionType::ToggleBars => "Show/hide bars".to_string(),
             ActionType::ShowBars => "Show bars".to_string(),
+            ActionType::VisualMoveCursor => "Move cursor".to_string(),
+            ActionType::VisualMoveByWord => "Move by word".to_string(),
+            ActionType::VisualLineEdge => "Start/end of line".to_string(),
+            ActionType::VisualTopOrBottom => "Top/bottom".to_string(),
+            ActionType::VisualScrollPage => "Scroll page".to_string(),
+            ActionType::VisualSearchResult => "Next/previous search result".to_string(),
+            ActionType::VisualSelect => "Select characters/lines/word".to_string(),
+            ActionType::VisualCopy => "Copy selection".to_string(),
             ActionType::Other(_) => "Other action".to_string(),
         }
     }
@@ -151,6 +170,27 @@ impl ActionType {
             Action::ToggleStackListOrientation => ActionType::ToggleStackListOrientation,
             Action::ToggleBars { .. } => ActionType::ToggleBars,
             Action::ShowBars => ActionType::ShowBars,
+            Action::VisualMode { command } => {
+                use actions::VisualModeCommand as Cmd;
+                match command {
+                    Cmd::Left | Cmd::Right | Cmd::Up | Cmd::Down => ActionType::VisualMoveCursor,
+                    Cmd::WordForward | Cmd::WordBackward | Cmd::WordEnd => {
+                        ActionType::VisualMoveByWord
+                    },
+                    Cmd::LineStart | Cmd::LineEnd | Cmd::FirstNonBlank => {
+                        ActionType::VisualLineEdge
+                    },
+                    Cmd::Top | Cmd::Bottom => ActionType::VisualTopOrBottom,
+                    Cmd::PageUp | Cmd::PageDown | Cmd::HalfPageUp | Cmd::HalfPageDown => {
+                        ActionType::VisualScrollPage
+                    },
+                    Cmd::SearchNext | Cmd::SearchPrevious => ActionType::VisualSearchResult,
+                    Cmd::ToggleVisualChar | Cmd::ToggleVisualLine | Cmd::SelectWord => {
+                        ActionType::VisualSelect
+                    },
+                    Cmd::Yank => ActionType::VisualCopy,
+                }
+            },
             action if action.launches_plugin("session-manager") => ActionType::SessionManager,
             action if action.launches_plugin("configuration") => ActionType::Configuration,
             action if action.launches_plugin("plugin-manager") => ActionType::PluginManager,

@@ -1993,6 +1993,9 @@ pub enum InputMode {
     Tmux,
     #[serde(alias = "renamesession")]
     RenameSession,
+    /// `Visual` mode allows selecting and copying text from a pane using only the keyboard.
+    #[serde(alias = "visual")]
+    Visual,
 }
 
 impl Default for InputMode {
@@ -2181,6 +2184,7 @@ impl FromStr for InputMode {
             "move" | "Move" => Ok(InputMode::Move),
             "prompt" | "Prompt" => Ok(InputMode::Prompt),
             "tmux" | "Tmux" => Ok(InputMode::Tmux),
+            "visual" | "Visual" => Ok(InputMode::Visual),
             "entersearch" | "Entersearch" | "EnterSearch" => Ok(InputMode::EnterSearch),
             e => Err(ConversionError::UnknownInputMode(e.into())),
         }

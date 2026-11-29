@@ -279,6 +279,7 @@ pub enum ScreenContext {
     ScrollToPreviousPrompt,
     ScrollToNextPrompt,
     SelectCommandAtScrollPosition,
+    VisualMode,
     CopyLastCommandOutput,
     ClearCommandOutputFlash,
     PageScrollUp,

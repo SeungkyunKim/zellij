@@ -63,6 +63,7 @@ pub(crate) fn popup_action_rule(action: &Action) -> PopupActionRule {
         | Action::ScrollToPreviousPrompt
         | Action::ScrollToNextPrompt
         | Action::SelectCommandAtScrollPosition
+        | Action::VisualMode { .. }
         | Action::CopyLastCommandOutput
         | Action::ClearScreen
         | Action::Copy

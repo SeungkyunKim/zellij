@@ -736,6 +736,15 @@ fn route_action_with_origin(
                 ))
                 .with_context(err_context)?;
         },
+        Action::VisualMode { command } => {
+            senders
+                .send_to_screen(ScreenInstruction::VisualMode(
+                    command,
+                    client_id,
+                    Some(NotificationEnd::new(completion_tx)),
+                ))
+                .with_context(err_context)?;
+        },
         Action::CopyLastCommandOutput => {
             senders
                 .send_to_screen(ScreenInstruction::CopyLastCommandOutput(

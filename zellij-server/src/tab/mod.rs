@@ -644,6 +644,14 @@ pub trait Pane {
     fn scroll_to_previous_prompt(&mut self, _client_id: ClientId) {}
     fn scroll_to_next_prompt(&mut self, _client_id: ClientId) {}
     fn select_command_at_scroll_position(&mut self, _client_id: ClientId) {}
+    fn visual_mode_enter(&mut self, _client_id: ClientId) {}
+    fn visual_mode_exit(&mut self, _client_id: ClientId) {}
+    fn visual_mode_command(
+        &mut self,
+        _command: zellij_utils::input::actions::VisualModeCommand,
+        _client_id: ClientId,
+    ) {
+    }
     fn copy_last_command_output(&mut self) -> Option<String> {
         None
     }
@@ -7670,6 +7678,32 @@ impl Tab {
         if let Some(active_pane) = self.get_active_pane_or_floating_pane_mut(client_id) {
             active_pane.select_command_at_scroll_position(client_id);
         }
+    }
+
+    pub fn visual_mode_enter(&mut self, client_id: ClientId) {
+        if let Some(active_pane) = self.get_active_pane_or_floating_pane_mut(client_id) {
+            active_pane.visual_mode_enter(client_id);
+        }
+    }
+
+    pub fn visual_mode_exit(&mut self, client_id: ClientId) {
+        if let Some(active_pane) = self.get_active_pane_or_floating_pane_mut(client_id) {
+            active_pane.visual_mode_exit(client_id);
+        }
+    }
+
+    pub fn visual_mode_command(
+        &mut self,
+        command: zellij_utils::input::actions::VisualModeCommand,
+        client_id: ClientId,
+    ) -> Result<()> {
+        if command == zellij_utils::input::actions::VisualModeCommand::Yank {
+            self.copy_selection(client_id)?;
+        }
+        if let Some(active_pane) = self.get_active_pane_or_floating_pane_mut(client_id) {
+            active_pane.visual_mode_command(command, client_id);
+        }
+        Ok(())
     }
 
     pub fn copy_last_command_output(&mut self, client_id: ClientId) -> Result<()> {

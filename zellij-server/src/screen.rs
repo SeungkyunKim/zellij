@@ -58,7 +58,7 @@ use zellij_utils::data::{
     ThemeHue, WebSharing,
 };
 use zellij_utils::errors::prelude::*;
-use zellij_utils::input::actions::Action;
+use zellij_utils::input::actions::{Action, VisualModeCommand};
 use zellij_utils::input::command::RunCommand;
 use zellij_utils::input::config::Config;
 use zellij_utils::input::context_menu::ContextMenuConfig;
@@ -482,6 +482,7 @@ pub enum ScreenInstruction {
     ScrollToPreviousPrompt(ClientId, Option<NotificationEnd>),
     ScrollToNextPrompt(ClientId, Option<NotificationEnd>),
     SelectCommandAtScrollPosition(ClientId, Option<NotificationEnd>),
+    VisualMode(VisualModeCommand, ClientId, Option<NotificationEnd>),
     CopyLastCommandOutput(ClientId, Option<NotificationEnd>),
     ClearCommandOutputFlash(PaneId),
     PageScrollUp(ClientId, Option<NotificationEnd>),
@@ -1337,6 +1338,7 @@ impl From<&ScreenInstruction> for ScreenContext {
             ScreenInstruction::SelectCommandAtScrollPosition(..) => {
                 ScreenContext::SelectCommandAtScrollPosition
             },
+            ScreenInstruction::VisualMode(..) => ScreenContext::VisualMode,
             ScreenInstruction::CopyLastCommandOutput(..) => ScreenContext::CopyLastCommandOutput,
             ScreenInstruction::ClearCommandOutputFlash(..) => {
                 ScreenContext::ClearCommandOutputFlash
@@ -8163,11 +8165,24 @@ impl Screen {
         mode_info.remote_client = self.client_location(client_id);
 
         // If we leave the Search-related modes, we need to clear all previous searches
-        let search_related_modes = [InputMode::EnterSearch, InputMode::Search, InputMode::Scroll];
+        let search_related_modes = [
+            InputMode::EnterSearch,
+            InputMode::Search,
+            InputMode::Scroll,
+            InputMode::Visual,
+        ];
         if search_related_modes.contains(&previous_mode)
             && !search_related_modes.contains(&mode_info.mode)
         {
             active_tab!(self, client_id, |tab: &mut Tab| tab.clear_search(client_id));
+        }
+
+        if previous_mode != InputMode::Visual && mode_info.mode == InputMode::Visual {
+            active_tab!(self, client_id, |tab: &mut Tab| tab
+                .visual_mode_enter(client_id));
+        } else if previous_mode == InputMode::Visual && mode_info.mode != InputMode::Visual {
+            active_tab!(self, client_id, |tab: &mut Tab| tab
+                .visual_mode_exit(client_id));
         }
 
         if mode_info.mode != InputMode::RenameTab {
@@ -12219,6 +12234,15 @@ pub(crate) fn screen_thread_main(
                     client_id,
                     |tab: &mut Tab, client_id: ClientId| tab
                         .select_command_at_scroll_position(client_id)
+                );
+                screen.render(None)?;
+            },
+            ScreenInstruction::VisualMode(command, client_id, _completion_tx) => {
+                active_tab_and_connected_client_id!(
+                    screen,
+                    client_id,
+                    |tab: &mut Tab, client_id: ClientId| tab.visual_mode_command(command, client_id),
+                    ?
                 );
                 screen.render(None)?;
             },

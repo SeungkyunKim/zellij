@@ -77,6 +77,7 @@ pub use super::generated_api::api::{
         TiledPaneLayout as ProtobufTiledPaneLayout,
         TiledPlacement as ProtobufTiledPlacement,
         UnblockCondition as ProtobufUnblockCondition,
+        VisualModeCommand as ProtobufVisualModeCommand,
         WriteCharsPayload,
         WritePayload,
     },
@@ -90,7 +91,7 @@ use crate::data::{
 };
 use crate::errors::prelude::*;
 use crate::input::actions::Action;
-use crate::input::actions::{SearchDirection, SearchOption};
+use crate::input::actions::{SearchDirection, SearchOption, VisualModeCommand};
 use crate::input::command::{OpenFilePayload, RunCommandAction};
 use crate::input::layout::SplitSize;
 use crate::input::layout::{
@@ -1038,6 +1039,15 @@ impl TryFrom<ProtobufAction> for Action {
                         .try_into()?,
                 }),
                 _ => Err("Wrong payload for Action::Search"),
+            },
+            Some(ProtobufActionName::VisualMode) => match protobuf_action.optional_payload {
+                Some(OptionalPayload::VisualModePayload(command)) => Ok(Action::VisualMode {
+                    command: ProtobufVisualModeCommand::try_from(command)
+                        .ok()
+                        .ok_or("Malformed payload for Action::VisualMode")?
+                        .into(),
+                }),
+                _ => Err("Wrong payload for Action::VisualMode"),
             },
             Some(ProtobufActionName::SearchToggleOption) => {
                 match protobuf_action.optional_payload {
@@ -2359,6 +2369,13 @@ impl TryFrom<Action> for ProtobufAction {
                     )),
                 })
             },
+            Action::VisualMode { command } => {
+                let command: ProtobufVisualModeCommand = command.into();
+                Ok(ProtobufAction {
+                    name: ProtobufActionName::VisualMode as i32,
+                    optional_payload: Some(OptionalPayload::VisualModePayload(command as i32)),
+                })
+            },
             Action::ToggleMouseMode => Ok(ProtobufAction {
                 name: ProtobufActionName::ToggleMouseMode as i32,
                 optional_payload: None,
@@ -2656,6 +2673,64 @@ impl TryFrom<Action> for ProtobufAction {
             | Action::CurrentTabInfo { .. }
             | Action::SetPaneColor { .. }
             | Action::SetResurrectCommand { .. } => Err("Unsupported action"),
+        }
+    }
+}
+
+impl From<ProtobufVisualModeCommand> for VisualModeCommand {
+    fn from(command: ProtobufVisualModeCommand) -> Self {
+        match command {
+            ProtobufVisualModeCommand::Left => VisualModeCommand::Left,
+            ProtobufVisualModeCommand::Right => VisualModeCommand::Right,
+            ProtobufVisualModeCommand::Up => VisualModeCommand::Up,
+            ProtobufVisualModeCommand::Down => VisualModeCommand::Down,
+            ProtobufVisualModeCommand::WordForward => VisualModeCommand::WordForward,
+            ProtobufVisualModeCommand::WordBackward => VisualModeCommand::WordBackward,
+            ProtobufVisualModeCommand::WordEnd => VisualModeCommand::WordEnd,
+            ProtobufVisualModeCommand::LineStart => VisualModeCommand::LineStart,
+            ProtobufVisualModeCommand::LineEnd => VisualModeCommand::LineEnd,
+            ProtobufVisualModeCommand::FirstNonBlank => VisualModeCommand::FirstNonBlank,
+            ProtobufVisualModeCommand::Top => VisualModeCommand::Top,
+            ProtobufVisualModeCommand::Bottom => VisualModeCommand::Bottom,
+            ProtobufVisualModeCommand::PageUp => VisualModeCommand::PageUp,
+            ProtobufVisualModeCommand::PageDown => VisualModeCommand::PageDown,
+            ProtobufVisualModeCommand::HalfPageUp => VisualModeCommand::HalfPageUp,
+            ProtobufVisualModeCommand::HalfPageDown => VisualModeCommand::HalfPageDown,
+            ProtobufVisualModeCommand::SearchNext => VisualModeCommand::SearchNext,
+            ProtobufVisualModeCommand::SearchPrevious => VisualModeCommand::SearchPrevious,
+            ProtobufVisualModeCommand::ToggleVisualChar => VisualModeCommand::ToggleVisualChar,
+            ProtobufVisualModeCommand::ToggleVisualLine => VisualModeCommand::ToggleVisualLine,
+            ProtobufVisualModeCommand::SelectWord => VisualModeCommand::SelectWord,
+            ProtobufVisualModeCommand::Yank => VisualModeCommand::Yank,
+        }
+    }
+}
+
+impl From<VisualModeCommand> for ProtobufVisualModeCommand {
+    fn from(command: VisualModeCommand) -> Self {
+        match command {
+            VisualModeCommand::Left => ProtobufVisualModeCommand::Left,
+            VisualModeCommand::Right => ProtobufVisualModeCommand::Right,
+            VisualModeCommand::Up => ProtobufVisualModeCommand::Up,
+            VisualModeCommand::Down => ProtobufVisualModeCommand::Down,
+            VisualModeCommand::WordForward => ProtobufVisualModeCommand::WordForward,
+            VisualModeCommand::WordBackward => ProtobufVisualModeCommand::WordBackward,
+            VisualModeCommand::WordEnd => ProtobufVisualModeCommand::WordEnd,
+            VisualModeCommand::LineStart => ProtobufVisualModeCommand::LineStart,
+            VisualModeCommand::LineEnd => ProtobufVisualModeCommand::LineEnd,
+            VisualModeCommand::FirstNonBlank => ProtobufVisualModeCommand::FirstNonBlank,
+            VisualModeCommand::Top => ProtobufVisualModeCommand::Top,
+            VisualModeCommand::Bottom => ProtobufVisualModeCommand::Bottom,
+            VisualModeCommand::PageUp => ProtobufVisualModeCommand::PageUp,
+            VisualModeCommand::PageDown => ProtobufVisualModeCommand::PageDown,
+            VisualModeCommand::HalfPageUp => ProtobufVisualModeCommand::HalfPageUp,
+            VisualModeCommand::HalfPageDown => ProtobufVisualModeCommand::HalfPageDown,
+            VisualModeCommand::SearchNext => ProtobufVisualModeCommand::SearchNext,
+            VisualModeCommand::SearchPrevious => ProtobufVisualModeCommand::SearchPrevious,
+            VisualModeCommand::ToggleVisualChar => ProtobufVisualModeCommand::ToggleVisualChar,
+            VisualModeCommand::ToggleVisualLine => ProtobufVisualModeCommand::ToggleVisualLine,
+            VisualModeCommand::SelectWord => ProtobufVisualModeCommand::SelectWord,
+            VisualModeCommand::Yank => ProtobufVisualModeCommand::Yank,
         }
     }
 }

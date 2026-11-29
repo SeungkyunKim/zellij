@@ -148,6 +148,96 @@ impl FromStr for SearchOption {
     }
 }
 
+/// Commands available in `InputMode::Visual` (keyboard driven selection and copy).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+pub enum VisualModeCommand {
+    Left,
+    Right,
+    Up,
+    Down,
+    WordForward,
+    WordBackward,
+    WordEnd,
+    LineStart,
+    LineEnd,
+    FirstNonBlank,
+    Top,
+    Bottom,
+    PageUp,
+    PageDown,
+    HalfPageUp,
+    HalfPageDown,
+    SearchNext,
+    SearchPrevious,
+    ToggleVisualChar,
+    ToggleVisualLine,
+    SelectWord,
+    Yank,
+}
+
+impl VisualModeCommand {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            VisualModeCommand::Left => "Left",
+            VisualModeCommand::Right => "Right",
+            VisualModeCommand::Up => "Up",
+            VisualModeCommand::Down => "Down",
+            VisualModeCommand::WordForward => "WordForward",
+            VisualModeCommand::WordBackward => "WordBackward",
+            VisualModeCommand::WordEnd => "WordEnd",
+            VisualModeCommand::LineStart => "LineStart",
+            VisualModeCommand::LineEnd => "LineEnd",
+            VisualModeCommand::FirstNonBlank => "FirstNonBlank",
+            VisualModeCommand::Top => "Top",
+            VisualModeCommand::Bottom => "Bottom",
+            VisualModeCommand::PageUp => "PageUp",
+            VisualModeCommand::PageDown => "PageDown",
+            VisualModeCommand::HalfPageUp => "HalfPageUp",
+            VisualModeCommand::HalfPageDown => "HalfPageDown",
+            VisualModeCommand::SearchNext => "SearchNext",
+            VisualModeCommand::SearchPrevious => "SearchPrevious",
+            VisualModeCommand::ToggleVisualChar => "ToggleVisualChar",
+            VisualModeCommand::ToggleVisualLine => "ToggleVisualLine",
+            VisualModeCommand::SelectWord => "SelectWord",
+            VisualModeCommand::Yank => "Yank",
+        }
+    }
+}
+
+impl FromStr for VisualModeCommand {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s.to_ascii_lowercase().as_str() {
+            "left" => Ok(VisualModeCommand::Left),
+            "right" => Ok(VisualModeCommand::Right),
+            "up" => Ok(VisualModeCommand::Up),
+            "down" => Ok(VisualModeCommand::Down),
+            "wordforward" => Ok(VisualModeCommand::WordForward),
+            "wordbackward" => Ok(VisualModeCommand::WordBackward),
+            "wordend" => Ok(VisualModeCommand::WordEnd),
+            "linestart" => Ok(VisualModeCommand::LineStart),
+            "lineend" => Ok(VisualModeCommand::LineEnd),
+            "firstnonblank" => Ok(VisualModeCommand::FirstNonBlank),
+            "top" => Ok(VisualModeCommand::Top),
+            "bottom" => Ok(VisualModeCommand::Bottom),
+            "pageup" => Ok(VisualModeCommand::PageUp),
+            "pagedown" => Ok(VisualModeCommand::PageDown),
+            "halfpageup" => Ok(VisualModeCommand::HalfPageUp),
+            "halfpagedown" => Ok(VisualModeCommand::HalfPageDown),
+            "searchnext" => Ok(VisualModeCommand::SearchNext),
+            "searchprevious" => Ok(VisualModeCommand::SearchPrevious),
+            "togglevisualchar" => Ok(VisualModeCommand::ToggleVisualChar),
+            "togglevisualline" => Ok(VisualModeCommand::ToggleVisualLine),
+            "selectword" => Ok(VisualModeCommand::SelectWord),
+            "yank" => Ok(VisualModeCommand::Yank),
+            _ => Err(format!(
+                "Failed to parse VisualModeCommand. Unknown VisualModeCommand: {}",
+                s
+            )),
+        }
+    }
+}
+
 // As these actions are bound to the default config, please
 // do take care when refactoring - or renaming.
 // They might need to be adjusted in the default config
@@ -496,6 +586,10 @@ pub enum Action {
     /// Toggle case sensitivity of search
     SearchToggleOption {
         option: SearchOption,
+    },
+    /// Run a keyboard-driven selection command in `InputMode::Visual`
+    VisualMode {
+        command: VisualModeCommand,
     },
     ToggleMouseMode,
     PreviousSwapLayout,
@@ -860,6 +954,12 @@ impl Default for SearchDirection {
 impl Default for SearchOption {
     fn default() -> Self {
         SearchOption::CaseSensitivity
+    }
+}
+
+impl Default for VisualModeCommand {
+    fn default() -> Self {
+        VisualModeCommand::Left
     }
 }
 

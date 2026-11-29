@@ -261,6 +261,7 @@ message Action {
     SessionPanePayload session_pane_payload = 69;
     bytes session_name_input_payload = 70;
     BarNamesPayload bar_names_payload = 71;
+    VisualModeCommand visual_mode_payload = 72;
   }
 }
 
@@ -356,6 +357,31 @@ enum SearchOption {
 enum MoveTabDirection {
   Left = 0;
   Right = 1;
+}
+
+enum VisualModeCommand {
+  VISUAL_MODE_COMMAND_LEFT = 0;
+  VISUAL_MODE_COMMAND_RIGHT = 1;
+  VISUAL_MODE_COMMAND_UP = 2;
+  VISUAL_MODE_COMMAND_DOWN = 3;
+  VISUAL_MODE_COMMAND_WORD_FORWARD = 4;
+  VISUAL_MODE_COMMAND_WORD_BACKWARD = 5;
+  VISUAL_MODE_COMMAND_WORD_END = 6;
+  VISUAL_MODE_COMMAND_LINE_START = 7;
+  VISUAL_MODE_COMMAND_LINE_END = 8;
+  VISUAL_MODE_COMMAND_FIRST_NON_BLANK = 9;
+  VISUAL_MODE_COMMAND_TOP = 10;
+  VISUAL_MODE_COMMAND_BOTTOM = 11;
+  VISUAL_MODE_COMMAND_PAGE_UP = 12;
+  VISUAL_MODE_COMMAND_PAGE_DOWN = 13;
+  VISUAL_MODE_COMMAND_HALF_PAGE_UP = 14;
+  VISUAL_MODE_COMMAND_HALF_PAGE_DOWN = 15;
+  VISUAL_MODE_COMMAND_SEARCH_NEXT = 16;
+  VISUAL_MODE_COMMAND_SEARCH_PREVIOUS = 17;
+  VISUAL_MODE_COMMAND_TOGGLE_VISUAL_CHAR = 18;
+  VISUAL_MODE_COMMAND_TOGGLE_VISUAL_LINE = 19;
+  VISUAL_MODE_COMMAND_SELECT_WORD = 20;
+  VISUAL_MODE_COMMAND_YANK = 21;
 }
 
 message LaunchOrFocusPluginPayload {
@@ -600,6 +626,7 @@ enum ActionName {
     PasteFromClipboardByPaneId = 154;
     ToggleStackListOrientation = 155;
     ToggleStackListOrientationByPaneId = 156;
+    VisualMode = 157;
 }
 
 message Position {

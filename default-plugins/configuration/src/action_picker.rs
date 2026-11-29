@@ -140,6 +140,7 @@ pub const MODES: &[&str] = &[
     "renamesession",
     "session",
     "tmux",
+    "visual",
 ];
 const DIRECTIONS: &[&str] = &["left", "right", "up", "down"];
 const OPTIONAL_DIRECTIONS: &[&str] = &["", "left", "right", "up", "down"];
@@ -160,6 +161,30 @@ const RESIZES: &[&str] = &[
 ];
 const SEARCH_DIRECTIONS: &[&str] = &["down", "up"];
 const SEARCH_OPTIONS: &[&str] = &["CaseSensitivity", "WholeWord", "Wrap"];
+const VISUAL_MODE_COMMANDS: &[&str] = &[
+    "Left",
+    "Right",
+    "Up",
+    "Down",
+    "WordForward",
+    "WordBackward",
+    "WordEnd",
+    "LineStart",
+    "LineEnd",
+    "FirstNonBlank",
+    "Top",
+    "Bottom",
+    "PageUp",
+    "PageDown",
+    "HalfPageUp",
+    "HalfPageDown",
+    "SearchNext",
+    "SearchPrevious",
+    "ToggleVisualChar",
+    "ToggleVisualLine",
+    "SelectWord",
+    "Yank",
+];
 const FRAME_STYLES: &[&str] = &["full", "titles", "none"];
 const PROMPT_DIRECTIONS: &[&str] = &["previous", "next"];
 const RESIZE_DIRECTIONS: &[&str] = &["increase", "decrease"];
@@ -339,6 +364,15 @@ pub const ACTION_SPECS: &[ActionSpec] = &[
         "SearchToggleOption",
         "Toggle a search option",
         &[positional("Option", ArgKind::Choice(SEARCH_OPTIONS), true)],
+    ),
+    with_args(
+        "VisualMode",
+        "Move the cursor or select and copy text with the keyboard",
+        &[positional(
+            "Command",
+            ArgKind::Choice(VISUAL_MODE_COMMANDS),
+            true,
+        )],
     ),
     plain("Copy", "Copy the selection"),
     with_args(

@@ -50,7 +50,7 @@ use std::path::PathBuf;
 use std::str::FromStr;
 use std::time::Duration;
 
-use crate::input::actions::{Action, SearchDirection, SearchOption};
+use crate::input::actions::{Action, SearchDirection, SearchOption, VisualModeCommand};
 use crate::input::command::RunCommandAction;
 
 #[macro_export]
@@ -686,6 +686,16 @@ impl Action {
                 })
             },
             "RenameSession" => Ok(Action::RenameSession { name: string }),
+            "VisualMode" => {
+                let command = VisualModeCommand::from_str(string.as_str()).map_err(|_| {
+                    ConfigError::new_kdl_error(
+                        format!("Invalid VisualMode command: '{}'", string),
+                        action_node.span().offset(),
+                        action_node.span().len(),
+                    )
+                })?;
+                Ok(Action::VisualMode { command })
+            },
             _ => Err(ConfigError::new_kdl_error(
                 format!("Unsupported action: {}", action_name),
                 action_node.span().offset(),
@@ -1390,6 +1400,11 @@ impl Action {
             } => {
                 let mut node = KdlNode::new("SearchToggleOption");
                 node.push(format!("{:?}", search_toggle_option));
+                Some(node)
+            },
+            Action::VisualMode { command } => {
+                let mut node = KdlNode::new("VisualMode");
+                node.push(command.as_str());
                 Some(node)
             },
             Action::ToggleMouseMode => Some(KdlNode::new("ToggleMouseMode")),
@@ -2369,6 +2384,11 @@ impl TryFrom<(&KdlNode, &Options)> for Action {
                 parse_kdl_action_u8_arguments!(action_name, action_arguments, kdl_action)
             },
             "SearchToggleOption" => parse_kdl_action_char_or_string_arguments!(
+                action_name,
+                action_arguments,
+                kdl_action
+            ),
+            "VisualMode" => parse_kdl_action_char_or_string_arguments!(
                 action_name,
                 action_arguments,
                 kdl_action

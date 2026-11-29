@@ -23,9 +23,10 @@ const EDITABLE_MODES: [InputMode; 9] = [
     InputMode::Session,
     InputMode::Tmux,
 ];
-const MORE_MODES: [InputMode; 4] = [
+const MORE_MODES: [InputMode; 5] = [
     InputMode::Search,
     InputMode::EnterSearch,
+    InputMode::Visual,
     InputMode::RenameTab,
     InputMode::RenamePane,
 ];

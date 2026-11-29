@@ -38,4 +38,6 @@ enum InputMode {
     /// `Tmux` mode allows for basic tmux keybindings functionality
     Tmux = 13;
     RenameSession = 14;
+    /// `Visual` mode allows selecting and copying text from a pane using only the keyboard.
+    Visual = 15;
 }

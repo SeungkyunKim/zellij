@@ -309,7 +309,7 @@ pub struct OverrideLayoutPayload {
 pub struct Action {
     #[prost(enumeration="ActionName", tag="1")]
     pub name: i32,
-    #[prost(oneof="action::OptionalPayload", tags="2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71")]
+    #[prost(oneof="action::OptionalPayload", tags="2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72")]
     pub optional_payload: ::core::option::Option<action::OptionalPayload>,
 }
 /// Nested message and enum types in `Action`.
@@ -451,6 +451,8 @@ pub mod action {
         SessionNameInputPayload(::prost::alloc::vec::Vec<u8>),
         #[prost(message, tag="71")]
         BarNamesPayload(super::BarNamesPayload),
+        #[prost(enumeration="super::VisualModeCommand", tag="72")]
+        VisualModePayload(i32),
     }
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
@@ -1123,6 +1125,92 @@ impl MoveTabDirection {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum VisualModeCommand {
+    Left = 0,
+    Right = 1,
+    Up = 2,
+    Down = 3,
+    WordForward = 4,
+    WordBackward = 5,
+    WordEnd = 6,
+    LineStart = 7,
+    LineEnd = 8,
+    FirstNonBlank = 9,
+    Top = 10,
+    Bottom = 11,
+    PageUp = 12,
+    PageDown = 13,
+    HalfPageUp = 14,
+    HalfPageDown = 15,
+    SearchNext = 16,
+    SearchPrevious = 17,
+    ToggleVisualChar = 18,
+    ToggleVisualLine = 19,
+    SelectWord = 20,
+    Yank = 21,
+}
+impl VisualModeCommand {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            VisualModeCommand::Left => "VISUAL_MODE_COMMAND_LEFT",
+            VisualModeCommand::Right => "VISUAL_MODE_COMMAND_RIGHT",
+            VisualModeCommand::Up => "VISUAL_MODE_COMMAND_UP",
+            VisualModeCommand::Down => "VISUAL_MODE_COMMAND_DOWN",
+            VisualModeCommand::WordForward => "VISUAL_MODE_COMMAND_WORD_FORWARD",
+            VisualModeCommand::WordBackward => "VISUAL_MODE_COMMAND_WORD_BACKWARD",
+            VisualModeCommand::WordEnd => "VISUAL_MODE_COMMAND_WORD_END",
+            VisualModeCommand::LineStart => "VISUAL_MODE_COMMAND_LINE_START",
+            VisualModeCommand::LineEnd => "VISUAL_MODE_COMMAND_LINE_END",
+            VisualModeCommand::FirstNonBlank => "VISUAL_MODE_COMMAND_FIRST_NON_BLANK",
+            VisualModeCommand::Top => "VISUAL_MODE_COMMAND_TOP",
+            VisualModeCommand::Bottom => "VISUAL_MODE_COMMAND_BOTTOM",
+            VisualModeCommand::PageUp => "VISUAL_MODE_COMMAND_PAGE_UP",
+            VisualModeCommand::PageDown => "VISUAL_MODE_COMMAND_PAGE_DOWN",
+            VisualModeCommand::HalfPageUp => "VISUAL_MODE_COMMAND_HALF_PAGE_UP",
+            VisualModeCommand::HalfPageDown => "VISUAL_MODE_COMMAND_HALF_PAGE_DOWN",
+            VisualModeCommand::SearchNext => "VISUAL_MODE_COMMAND_SEARCH_NEXT",
+            VisualModeCommand::SearchPrevious => "VISUAL_MODE_COMMAND_SEARCH_PREVIOUS",
+            VisualModeCommand::ToggleVisualChar => "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_CHAR",
+            VisualModeCommand::ToggleVisualLine => "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_LINE",
+            VisualModeCommand::SelectWord => "VISUAL_MODE_COMMAND_SELECT_WORD",
+            VisualModeCommand::Yank => "VISUAL_MODE_COMMAND_YANK",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "VISUAL_MODE_COMMAND_LEFT" => Some(Self::Left),
+            "VISUAL_MODE_COMMAND_RIGHT" => Some(Self::Right),
+            "VISUAL_MODE_COMMAND_UP" => Some(Self::Up),
+            "VISUAL_MODE_COMMAND_DOWN" => Some(Self::Down),
+            "VISUAL_MODE_COMMAND_WORD_FORWARD" => Some(Self::WordForward),
+            "VISUAL_MODE_COMMAND_WORD_BACKWARD" => Some(Self::WordBackward),
+            "VISUAL_MODE_COMMAND_WORD_END" => Some(Self::WordEnd),
+            "VISUAL_MODE_COMMAND_LINE_START" => Some(Self::LineStart),
+            "VISUAL_MODE_COMMAND_LINE_END" => Some(Self::LineEnd),
+            "VISUAL_MODE_COMMAND_FIRST_NON_BLANK" => Some(Self::FirstNonBlank),
+            "VISUAL_MODE_COMMAND_TOP" => Some(Self::Top),
+            "VISUAL_MODE_COMMAND_BOTTOM" => Some(Self::Bottom),
+            "VISUAL_MODE_COMMAND_PAGE_UP" => Some(Self::PageUp),
+            "VISUAL_MODE_COMMAND_PAGE_DOWN" => Some(Self::PageDown),
+            "VISUAL_MODE_COMMAND_HALF_PAGE_UP" => Some(Self::HalfPageUp),
+            "VISUAL_MODE_COMMAND_HALF_PAGE_DOWN" => Some(Self::HalfPageDown),
+            "VISUAL_MODE_COMMAND_SEARCH_NEXT" => Some(Self::SearchNext),
+            "VISUAL_MODE_COMMAND_SEARCH_PREVIOUS" => Some(Self::SearchPrevious),
+            "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_CHAR" => Some(Self::ToggleVisualChar),
+            "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_LINE" => Some(Self::ToggleVisualLine),
+            "VISUAL_MODE_COMMAND_SELECT_WORD" => Some(Self::SelectWord),
+            "VISUAL_MODE_COMMAND_YANK" => Some(Self::Yank),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum ActionName {
     Quit = 0,
     Write = 1,
@@ -1278,6 +1366,7 @@ pub enum ActionName {
     PasteFromClipboardByPaneId = 154,
     ToggleStackListOrientation = 155,
     ToggleStackListOrientationByPaneId = 156,
+    VisualMode = 157,
 }
 impl ActionName {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -1440,6 +1529,7 @@ impl ActionName {
             ActionName::PasteFromClipboardByPaneId => "PasteFromClipboardByPaneId",
             ActionName::ToggleStackListOrientation => "ToggleStackListOrientation",
             ActionName::ToggleStackListOrientationByPaneId => "ToggleStackListOrientationByPaneId",
+            ActionName::VisualMode => "VisualMode",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -1599,6 +1689,7 @@ impl ActionName {
             "PasteFromClipboardByPaneId" => Some(Self::PasteFromClipboardByPaneId),
             "ToggleStackListOrientation" => Some(Self::ToggleStackListOrientation),
             "ToggleStackListOrientationByPaneId" => Some(Self::ToggleStackListOrientationByPaneId),
+            "VisualMode" => Some(Self::VisualMode),
             _ => None,
         }
     }

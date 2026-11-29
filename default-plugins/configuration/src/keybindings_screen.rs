@@ -166,6 +166,7 @@ pub fn category_of(actions: &[String]) -> &'static str {
         | "OpenContextMenu" => "Session and plugins",
         "MuteTab" => "Tabs",
         name if name.starts_with("Search") => "Search",
+        "VisualMode" => "Scroll",
         name if name.contains("Scroll")
             || name == "EditScrollback"
             || name == "SelectCommandAtScrollPosition"

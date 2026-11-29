@@ -105,8 +105,36 @@ keybinds {
         bind "]" { ScrollToNextPrompt; }
         bind "m" { SelectCommandAtScrollPosition; }
         bind "c" { CopyLastCommandOutput; SwitchToMode "Normal"; }
+        // keyboard driven selection and copy
+        bind "v" { SwitchToMode "Visual"; }
         // uncomment this and adjust key if using copy_on_select=false
         // bind "Alt c" { Copy; }
+    }
+    visual {
+        bind "Esc" "q" { SwitchToMode "Scroll"; }
+        bind "Ctrl c" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "h" "Left" { VisualMode "Left"; }
+        bind "j" "Down" { VisualMode "Down"; }
+        bind "k" "Up" { VisualMode "Up"; }
+        bind "l" "Right" { VisualMode "Right"; }
+        bind "w" { VisualMode "WordForward"; }
+        bind "b" { VisualMode "WordBackward"; }
+        bind "e" { VisualMode "WordEnd"; }
+        bind "0" "Home" { VisualMode "LineStart"; }
+        bind "$" "End" { VisualMode "LineEnd"; }
+        bind "^" { VisualMode "FirstNonBlank"; }
+        bind "g" { VisualMode "Top"; }
+        bind "G" { VisualMode "Bottom"; }
+        bind "Ctrl f" "PageDown" { VisualMode "PageDown"; }
+        bind "Ctrl b" "PageUp" { VisualMode "PageUp"; }
+        bind "Ctrl d" { VisualMode "HalfPageDown"; }
+        bind "Ctrl u" { VisualMode "HalfPageUp"; }
+        bind "n" { VisualMode "SearchNext"; }
+        bind "p" { VisualMode "SearchPrevious"; }
+        bind "v" { VisualMode "ToggleVisualChar"; }
+        bind "V" { VisualMode "ToggleVisualLine"; }
+        bind "W" { VisualMode "SelectWord"; }
+        bind "y" "Enter" { VisualMode "Yank"; SwitchToMode "Normal"; }
     }
     search {
         bind "{primary} s" { SwitchToMode "Normal"; }
@@ -125,6 +153,7 @@ keybinds {
         bind "c" { SearchToggleOption "CaseSensitivity"; }
         bind "w" { SearchToggleOption "Wrap"; }
         bind "o" { SearchToggleOption "WholeWord"; }
+        bind "v" { SwitchToMode "Visual"; }
     }
     entersearch {
         bind "Ctrl c" "Esc" { SwitchToMode "Scroll"; }

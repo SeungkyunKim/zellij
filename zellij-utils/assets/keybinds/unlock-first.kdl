@@ -113,6 +113,33 @@ keybinds {
         bind "]" { ScrollToNextPrompt; }
         bind "m" { SelectCommandAtScrollPosition; }
         bind "c" { CopyLastCommandOutput; SwitchToMode "Locked"; }
+        bind "v" { SwitchToMode "Visual"; }
+    }
+    visual {
+        bind "Esc" "q" { SwitchToMode "Scroll"; }
+        bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
+        bind "h" "Left" { VisualMode "Left"; }
+        bind "j" "Down" { VisualMode "Down"; }
+        bind "k" "Up" { VisualMode "Up"; }
+        bind "l" "Right" { VisualMode "Right"; }
+        bind "w" { VisualMode "WordForward"; }
+        bind "b" { VisualMode "WordBackward"; }
+        bind "e" { VisualMode "WordEnd"; }
+        bind "0" "Home" { VisualMode "LineStart"; }
+        bind "$" "End" { VisualMode "LineEnd"; }
+        bind "^" { VisualMode "FirstNonBlank"; }
+        bind "g" { VisualMode "Top"; }
+        bind "G" { VisualMode "Bottom"; }
+        bind "Ctrl f" "PageDown" { VisualMode "PageDown"; }
+        bind "Ctrl b" "PageUp" { VisualMode "PageUp"; }
+        bind "Ctrl d" { VisualMode "HalfPageDown"; }
+        bind "Ctrl u" { VisualMode "HalfPageUp"; }
+        bind "n" { VisualMode "SearchNext"; }
+        bind "p" { VisualMode "SearchPrevious"; }
+        bind "v" { VisualMode "ToggleVisualChar"; }
+        bind "V" { VisualMode "ToggleVisualLine"; }
+        bind "W" { VisualMode "SelectWord"; }
+        bind "y" "Enter" { VisualMode "Yank"; SwitchToMode "Locked"; }
     }
     search {
         bind "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
@@ -130,6 +157,7 @@ keybinds {
         bind "[" { ScrollToPreviousPrompt; }
         bind "]" { ScrollToNextPrompt; }
         bind "m" { SelectCommandAtScrollPosition; }
+        bind "v" { SwitchToMode "Visual"; }
     }
     entersearch {
         bind "Ctrl c" "Esc" { SwitchToMode "Scroll"; }
@@ -229,22 +257,22 @@ keybinds {
     shared_except "locked" "renametab" "renamepane" "renamesession" {
         bind "Enter" { SwitchToMode "Locked"; }
     }
-    shared_except "pane" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "pane" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "p" { SwitchToMode "Pane"; }
     }
-    shared_except "resize" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "resize" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "r" { SwitchToMode "Resize"; }
     }
-    shared_except "scroll" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "scroll" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "s" { SwitchToMode "Scroll"; }
     }
-    shared_except "session" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "session" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "o" { SwitchToMode "Session"; }
     }
-    shared_except "tab" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "tab" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "t" { SwitchToMode "Tab"; }
     }
-    shared_except "move" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
+    shared_except "move" "locked" "renametab" "renamepane" "renamesession" "entersearch" "visual" {
         bind "m" { SwitchToMode "Move"; }
     }
 }

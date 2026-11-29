@@ -11503,6 +11503,60 @@ fn configured_word_separators_reach_the_pane_on_double_click() {
 }
 
 #[test]
+fn visual_mode_selects_text_with_the_keyboard_and_exits_cleanly() {
+    use zellij_utils::input::actions::VisualModeCommand as Cmd;
+    let size = Size {
+        cols: 121,
+        rows: 20,
+    };
+    let client_id = 1;
+    let mut tab = create_new_tab(size, ModeInfo::default());
+
+    tab.handle_pty_bytes(1, Vec::from("first line\r\nfoo bar baz".as_bytes()))
+        .unwrap();
+
+    tab.visual_mode_enter(client_id);
+    // the cursor starts out where the terminal's own cursor is, after "foo bar baz"
+    let (start_x, start_y, _) = tab
+        .get_active_pane(client_id)
+        .unwrap()
+        .cursor_coordinates(Some(client_id))
+        .unwrap();
+    let (left, top) = (start_x - 11, start_y - 1);
+    for command in [
+        Cmd::Up,
+        Cmd::LineStart,
+        Cmd::WordForward,
+        Cmd::ToggleVisualChar,
+        Cmd::WordEnd,
+    ] {
+        tab.visual_mode_command(command, client_id).unwrap();
+    }
+    let active_pane = tab.get_active_pane(client_id).unwrap();
+    assert_eq!(
+        active_pane.get_selected_text(client_id),
+        Some("line".to_owned())
+    );
+    // the pane displays the keyboard cursor while in visual mode
+    let (cursor_x, cursor_y, is_visible) = active_pane.cursor_coordinates(Some(client_id)).unwrap();
+    assert!(is_visible);
+    assert_eq!((cursor_x, cursor_y), (9 + left, top));
+
+    tab.visual_mode_command(Cmd::Yank, client_id).unwrap();
+    let active_pane = tab.get_active_pane(client_id).unwrap();
+    assert_eq!(active_pane.get_selected_text(client_id), None);
+
+    tab.visual_mode_command(Cmd::ToggleVisualLine, client_id)
+        .unwrap();
+    tab.visual_mode_exit(client_id);
+    let active_pane = tab.get_active_pane(client_id).unwrap();
+    assert_eq!(active_pane.get_selected_text(client_id), None);
+    // the terminal's own cursor is displayed again
+    let (cursor_x, cursor_y, _) = active_pane.cursor_coordinates(Some(client_id)).unwrap();
+    assert_eq!((cursor_x, cursor_y), (start_x, start_y));
+}
+
+#[test]
 fn test_ctrl_click_on_tiled_pane_edge_starts_resize() {
     let size = Size {
         cols: 121,

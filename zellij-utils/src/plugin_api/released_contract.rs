@@ -27,6 +27,8 @@ fn input_mode_known_to_0_45(input_mode: i32) -> bool {
 fn input_mode_for_0_45(input_mode: i32) -> i32 {
     if input_mode == InputMode::RenameSession as i32 {
         InputMode::RenameTab as i32
+    } else if input_mode == InputMode::Visual as i32 {
+        InputMode::Scroll as i32
     } else {
         input_mode
     }
@@ -153,6 +155,29 @@ mod tests {
             },
             other => panic!("unexpected payload {:?}", other),
         }
+    }
+
+    #[test]
+    fn a_visual_mode_update_reaches_a_0_45_plugin_as_scroll() {
+        let mode_info = ModeInfo {
+            mode: DataInputMode::Visual,
+            ..Default::default()
+        };
+        let event =
+            ProtobufEvent::try_from(Event::ModeUpdate(mode_info)).expect("the event encodes");
+        let adapted =
+            reaches_a_0_45_plugin_intact(event).expect("mode updates are always delivered");
+        match adapted.payload {
+            Some(Payload::ModeUpdatePayload(ModeUpdatePayload { current_mode, .. })) => {
+                assert_eq!(current_mode, InputMode::Scroll as i32);
+                assert!(input_mode_known_to_0_45(current_mode));
+            },
+            other => panic!("unexpected payload {:?}", other),
+        }
+        assert!(event_for_0_45_plugin(user_action_event(Action::VisualMode {
+            command: crate::input::actions::VisualModeCommand::Yank
+        }))
+        .is_none());
     }
 
     #[test]
