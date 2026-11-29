@@ -1457,26 +1457,13 @@ impl MouseHandler {
                 is_floating,
                 position,
                 on_stack_titles,
-            } => {
-                if kind == ContextMenuKind::Pane {
-                    if let Some(pane) = tab.get_pane_with_id_mut(pane_id) {
-                        if let Some(selected_text) = pane.get_selected_text(client_id) {
-                            pane.reset_selection(Some(client_id));
-                            tab.write_selection_to_clipboard(&selected_text)
-                                .with_context(|| "failed to copy selection on right click")?;
-                            tab.set_force_render();
-                            return Ok(MouseEffect::state_changed_and_leave_clipboard_message());
-                        }
-                    }
-                }
-                Ok(MouseEffect::open_context_menu(ContextMenuRequest {
-                    kind,
-                    pane_id,
-                    is_floating,
-                    position,
-                    on_stack_titles,
-                }))
-            },
+            } => Ok(MouseEffect::open_context_menu(ContextMenuRequest {
+                kind,
+                pane_id,
+                is_floating,
+                position,
+                on_stack_titles,
+            })),
             MouseAction::ForwardRightClickToPlugin { pane_id, position } => {
                 if let Some(pane) = tab.get_pane_with_id_mut(pane_id) {
                     let relative_position = pane.relative_position(&position);
@@ -1800,6 +1787,10 @@ impl MouseHandler {
         position: Position,
         client_id: ClientId,
     ) -> Result<MouseEffect> {
+        let err_context = || "failed to end selection";
+        let mut leave_clipboard_message = false;
+        let copy_on_release = tab.copy_on_select;
+
         // Zellij consumed the press that started this selection (it never reached the pane's
         // program), so the release is ours as well, even if the program wants the mouse
         if let Some(pane_with_selection) = tab
@@ -1809,10 +1800,23 @@ impl MouseHandler {
         {
             let relative_position = pane_with_selection.relative_position(&position);
             pane_with_selection.end_selection(&relative_position, client_id);
+            if pane_with_selection.supports_mouse_selection() {
+                if copy_on_release {
+                    let selected_text = pane_with_selection.get_selected_text(client_id);
+                    if let Some(selected_text) = selected_text {
+                        leave_clipboard_message = true;
+                        tab.write_selection_to_clipboard(&selected_text)
+                            .with_context(err_context)?;
+                    }
+                }
+            }
         }
 
-        // Selection end should not trigger clipboard writes; right click handles explicit copy.
-        Ok(MouseEffect::default())
+        if leave_clipboard_message {
+            Ok(MouseEffect::leave_clipboard_message())
+        } else {
+            Ok(MouseEffect::default())
+        }
     }
 
     fn execute_start_moving_floating_pane(
