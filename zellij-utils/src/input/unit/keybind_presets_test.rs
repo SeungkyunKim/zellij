@@ -904,3 +904,12 @@ fn an_explicit_command_line_default_mode_beats_the_command_line_preset() {
     config.apply_command_line_keybinds(&command_line_options(Some("unlock-first"), None));
     assert_eq!(config.options.default_mode, Some(InputMode::Pane));
 }
+
+#[test]
+fn visual_refined_keybinds_are_present() {
+    assert!(EXPECTED_DEFAULT_KEYBINDS
+        .contains("bind \"/\" { SwitchToMode \"EnterSearch\"; SearchInput 0; }"));
+    assert!(EXPECTED_DEFAULT_KEYBINDS.contains("bind \"H\" { VisualMode \"Top\"; }"));
+    assert!(EXPECTED_DEFAULT_KEYBINDS.contains("bind \"L\" { VisualMode \"Bottom\"; }"));
+    assert!(EXPECTED_DEFAULT_KEYBINDS.contains("bind \"y\" { VisualMode \"YankLine\"; }"));
+}

@@ -2808,7 +2808,7 @@ Config {
                 },
             }: [
                 SwitchToMode {
-                    input_mode: Scroll,
+                    input_mode: Visual,
                 },
             ],
             KeyWithModifier {
@@ -3027,7 +3027,7 @@ Config {
                 key_modifiers: {},
             }: [
                 SwitchToMode {
-                    input_mode: Scroll,
+                    input_mode: Visual,
                 },
             ],
             KeyWithModifier {
@@ -3035,7 +3035,7 @@ Config {
                 key_modifiers: {},
             }: [
                 SwitchToMode {
-                    input_mode: Search,
+                    input_mode: Visual,
                 },
             ],
         },
@@ -6792,6 +6792,21 @@ Config {
             ],
             KeyWithModifier {
                 bare_key: Char(
+                    '/',
+                ),
+                key_modifiers: {},
+            }: [
+                SwitchToMode {
+                    input_mode: EnterSearch,
+                },
+                SearchInput {
+                    input: [
+                        0,
+                    ],
+                },
+            ],
+            KeyWithModifier {
+                bare_key: Char(
                     '0',
                 ),
                 key_modifiers: {},
@@ -6825,22 +6840,32 @@ Config {
             ],
             KeyWithModifier {
                 bare_key: Char(
+                    'H',
+                ),
+                key_modifiers: {},
+            }: [
+                VisualMode {
+                    command: Top,
+                },
+            ],
+            KeyWithModifier {
+                bare_key: Char(
+                    'L',
+                ),
+                key_modifiers: {},
+            }: [
+                VisualMode {
+                    command: Bottom,
+                },
+            ],
+            KeyWithModifier {
+                bare_key: Char(
                     'V',
                 ),
                 key_modifiers: {},
             }: [
                 VisualMode {
                     command: ToggleVisualLine,
-                },
-            ],
-            KeyWithModifier {
-                bare_key: Char(
-                    'W',
-                ),
-                key_modifiers: {},
-            }: [
-                VisualMode {
-                    command: SelectWord,
                 },
             ],
             KeyWithModifier {
@@ -7272,10 +7297,7 @@ Config {
                 key_modifiers: {},
             }: [
                 VisualMode {
-                    command: Yank,
-                },
-                SwitchToMode {
-                    input_mode: Normal,
+                    command: YankLine,
                 },
             ],
             KeyWithModifier {

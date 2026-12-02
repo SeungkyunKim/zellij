@@ -709,7 +709,6 @@ impl KeybindProcessor {
                             Action::VisualMode {
                                 command: actions::VisualModeCommand::ToggleVisualChar
                                     | actions::VisualModeCommand::ToggleVisualLine
-                                    | actions::VisualModeCommand::SelectWord
                             }
                         )
                     },

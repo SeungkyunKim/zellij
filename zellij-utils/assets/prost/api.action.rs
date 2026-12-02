@@ -1146,7 +1146,7 @@ pub enum VisualModeCommand {
     SearchPrevious = 17,
     ToggleVisualChar = 18,
     ToggleVisualLine = 19,
-    SelectWord = 20,
+    YankLine = 20,
     Yank = 21,
 }
 impl VisualModeCommand {
@@ -1176,7 +1176,7 @@ impl VisualModeCommand {
             VisualModeCommand::SearchPrevious => "VISUAL_MODE_COMMAND_SEARCH_PREVIOUS",
             VisualModeCommand::ToggleVisualChar => "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_CHAR",
             VisualModeCommand::ToggleVisualLine => "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_LINE",
-            VisualModeCommand::SelectWord => "VISUAL_MODE_COMMAND_SELECT_WORD",
+            VisualModeCommand::YankLine => "VISUAL_MODE_COMMAND_YANK_LINE",
             VisualModeCommand::Yank => "VISUAL_MODE_COMMAND_YANK",
         }
     }
@@ -1203,7 +1203,7 @@ impl VisualModeCommand {
             "VISUAL_MODE_COMMAND_SEARCH_PREVIOUS" => Some(Self::SearchPrevious),
             "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_CHAR" => Some(Self::ToggleVisualChar),
             "VISUAL_MODE_COMMAND_TOGGLE_VISUAL_LINE" => Some(Self::ToggleVisualLine),
-            "VISUAL_MODE_COMMAND_SELECT_WORD" => Some(Self::SelectWord),
+            "VISUAL_MODE_COMMAND_YANK_LINE" => Some(Self::YankLine),
             "VISUAL_MODE_COMMAND_YANK" => Some(Self::Yank),
             _ => None,
         }

@@ -185,10 +185,8 @@ impl ActionType {
                         ActionType::VisualScrollPage
                     },
                     Cmd::SearchNext | Cmd::SearchPrevious => ActionType::VisualSearchResult,
-                    Cmd::ToggleVisualChar | Cmd::ToggleVisualLine | Cmd::SelectWord => {
-                        ActionType::VisualSelect
-                    },
-                    Cmd::Yank => ActionType::VisualCopy,
+                    Cmd::ToggleVisualChar | Cmd::ToggleVisualLine => ActionType::VisualSelect,
+                    Cmd::YankLine | Cmd::Yank => ActionType::VisualCopy,
                 }
             },
             action if action.launches_plugin("session-manager") => ActionType::SessionManager,

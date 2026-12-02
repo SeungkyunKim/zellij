@@ -319,23 +319,6 @@ impl Grid {
         }
     }
 
-    fn visual_select_word(&mut self) {
-        let Some(cursor) = self.visual_cursor else {
-            return;
-        };
-        let Some((word_start, word_end)) = self.word_around_position(&cursor) else {
-            return;
-        };
-        let old_selection = self.selection;
-        self.selection
-            .set_start_and_end_positions(word_start, word_end);
-        // this is a finished selection, it should not be extended when the cursor moves
-        self.selection.finalize();
-        self.visual_kind = None;
-        let new_selection = self.selection;
-        self.update_selected_lines(&old_selection, &new_selection);
-    }
-
     fn visual_jump_to_search_result(&mut self, forward: bool) {
         if self.search_results.needle.is_empty() {
             return;
@@ -425,7 +408,13 @@ impl Grid {
             VisualModeCommand::ToggleVisualLine => {
                 self.visual_toggle_selection(VisualSelectionKind::Line)
             },
-            VisualModeCommand::SelectWord => self.visual_select_word(),
+            VisualModeCommand::YankLine => {
+                if self.visual_kind == Some(VisualSelectionKind::Line) {
+                    self.visual_clear_selection();
+                } else {
+                    self.visual_toggle_selection(VisualSelectionKind::Line);
+                }
+            },
             VisualModeCommand::Yank => {
                 // the text was already copied by the tab, we are done with the selection
                 self.visual_clear_selection();

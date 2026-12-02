@@ -1942,6 +1942,12 @@ impl TerminalPane {
             AdjustedInput::DropToShellInThisPane { working_dir }
         })
     }
+    fn is_visual_line_selection(&self) -> bool {
+        matches!(
+            self.grid.visual_kind,
+            Some(crate::panes::visual::VisualSelectionKind::Line)
+        )
+    }
 }
 
 pub(crate) fn crop_and_pad_chunks(

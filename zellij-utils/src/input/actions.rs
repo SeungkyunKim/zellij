@@ -171,7 +171,7 @@ pub enum VisualModeCommand {
     SearchPrevious,
     ToggleVisualChar,
     ToggleVisualLine,
-    SelectWord,
+    YankLine,
     Yank,
 }
 
@@ -198,7 +198,7 @@ impl VisualModeCommand {
             VisualModeCommand::SearchPrevious => "SearchPrevious",
             VisualModeCommand::ToggleVisualChar => "ToggleVisualChar",
             VisualModeCommand::ToggleVisualLine => "ToggleVisualLine",
-            VisualModeCommand::SelectWord => "SelectWord",
+            VisualModeCommand::YankLine => "YankLine",
             VisualModeCommand::Yank => "Yank",
         }
     }
@@ -228,7 +228,7 @@ impl FromStr for VisualModeCommand {
             "searchprevious" => Ok(VisualModeCommand::SearchPrevious),
             "togglevisualchar" => Ok(VisualModeCommand::ToggleVisualChar),
             "togglevisualline" => Ok(VisualModeCommand::ToggleVisualLine),
-            "selectword" => Ok(VisualModeCommand::SelectWord),
+            "yankline" => Ok(VisualModeCommand::YankLine),
             "yank" => Ok(VisualModeCommand::Yank),
             _ => Err(format!(
                 "Failed to parse VisualModeCommand. Unknown VisualModeCommand: {}",

@@ -652,6 +652,9 @@ pub trait Pane {
         _client_id: ClientId,
     ) {
     }
+    fn is_visual_line_selection(&self) -> bool {
+        false
+    }
     fn copy_last_command_output(&mut self) -> Option<String> {
         None
     }
@@ -7697,7 +7700,13 @@ impl Tab {
         command: zellij_utils::input::actions::VisualModeCommand,
         client_id: ClientId,
     ) -> Result<()> {
-        if command == zellij_utils::input::actions::VisualModeCommand::Yank {
+        if command == zellij_utils::input::actions::VisualModeCommand::Yank
+            || (command == zellij_utils::input::actions::VisualModeCommand::YankLine
+                && self
+                    .get_active_pane(client_id)
+                    .map(|pane| pane.is_visual_line_selection())
+                    .unwrap_or(false))
+        {
             self.copy_selection(client_id)?;
         }
         if let Some(active_pane) = self.get_active_pane_or_floating_pane_mut(client_id) {

@@ -1742,8 +1742,6 @@ fn get_keys_and_hints(mi: &ModeInfo) -> Vec<(String, String, Vec<KeyWithModifier
             action_key(&km, &[A::VisualMode{command: VMC::ToggleVisualChar}])),
         (s("Select lines"), s("Lines"),
             action_key(&km, &[A::VisualMode{command: VMC::ToggleVisualLine}])),
-        (s("Select word"), s("Word"),
-            action_key(&km, &[A::VisualMode{command: VMC::SelectWord}])),
         (s("Copy selection"), s("Copy"),
             action_key(&km, &[A::VisualMode{command: VMC::Yank}, TO_NORMAL])),
         (s("Back to scroll mode"), s("Back"),

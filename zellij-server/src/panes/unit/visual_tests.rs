@@ -140,17 +140,15 @@ fn character_selection_to_the_left_of_the_anchor_includes_the_anchor() {
 }
 
 #[test]
-fn word_selection_selects_the_word_under_the_cursor() {
+fn yank_line_first_press_starts_line_selection_and_second_press_clears_it() {
     let mut grid = grid_with_content(3, 20, "hello world");
     grid.visual_mode_enter();
-    run(
-        &mut grid,
-        &[Cmd::Up, Cmd::LineStart, Cmd::WordForward, Cmd::SelectWord],
-    );
-    assert_eq!(grid.get_selected_text().as_deref(), Some("world"));
-    // the selection is finished, moving the cursor does not extend it
-    run(&mut grid, &[Cmd::LineStart]);
-    assert_eq!(grid.get_selected_text().as_deref(), Some("world"));
+    run(&mut grid, &[Cmd::Up, Cmd::LineStart, Cmd::YankLine]);
+    assert_eq!(grid.get_selected_text().as_deref(), Some("hello world"));
+
+    run(&mut grid, &[Cmd::YankLine]);
+    assert_eq!(grid.get_selected_text(), None);
+    assert_eq!(grid.visual_kind, None);
 }
 
 #[test]

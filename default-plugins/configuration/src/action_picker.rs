@@ -182,7 +182,6 @@ const VISUAL_MODE_COMMANDS: &[&str] = &[
     "SearchPrevious",
     "ToggleVisualChar",
     "ToggleVisualLine",
-    "SelectWord",
     "Yank",
 ];
 const FRAME_STYLES: &[&str] = &["full", "titles", "none"];

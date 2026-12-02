@@ -2100,6 +2100,7 @@ pub(crate) struct Screen {
     rename_pane_targets: HashMap<ClientId, PaneId>,
     rename_tab_targets: HashMap<ClientId, usize>,
     session_rename_drafts: HashMap<ClientId, String>,
+    enter_search_return_mode: HashMap<ClientId, InputMode>,
     style: Style,
     pane_frame_style: PaneFrameStyle,
     auto_layout: bool,
@@ -2465,6 +2466,7 @@ impl Screen {
             tab_history: BTreeMap::new(),
             pane_history: BTreeMap::new(),
             mode_info: BTreeMap::new(),
+            enter_search_return_mode: HashMap::new(),
             default_keybinds: Arc::new(std::mem::take(&mut mode_info.keybinds)),
             client_keybinds: BTreeMap::new(),
             default_context_menu_config: ContextMenuConfig::default(),
@@ -7068,6 +7070,7 @@ impl Screen {
                 .with_context(err_context)?;
         }
         self.mode_info.remove(&client_id);
+        self.enter_search_return_mode.remove(&client_id);
         self.client_keybinds.remove(&client_id);
         self.held_keybinds_requests.remove(&client_id);
         self.pending_keybinds_requests.retain(|_, pending| {
@@ -8143,8 +8146,21 @@ impl Screen {
             .cloned()
             .unwrap_or_else(|| self.default_mode_info.clone());
         let previous_mode = mode_info.mode;
-        mode_info.mode = new_mode;
+        let resolved_new_mode =
+            if previous_mode == InputMode::Visual && new_mode == InputMode::EnterSearch {
+                self.enter_search_return_mode
+                    .insert(client_id, InputMode::Visual);
+                new_mode
+            } else if previous_mode == InputMode::EnterSearch {
+                self.enter_search_return_mode
+                    .remove(&client_id)
+                    .unwrap_or(new_mode)
+            } else {
+                new_mode
+            };
+        mode_info.mode = resolved_new_mode;
         mode_info.base_mode = base_mode;
+
         let pending_session_rename = if new_mode == InputMode::RenameSession {
             if !self.session_rename_drafts.contains_key(&client_id) {
                 self.session_rename_drafts

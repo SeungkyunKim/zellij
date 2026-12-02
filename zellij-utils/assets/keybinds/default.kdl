@@ -125,6 +125,9 @@ keybinds {
         bind "^" { VisualMode "FirstNonBlank"; }
         bind "g" { VisualMode "Top"; }
         bind "G" { VisualMode "Bottom"; }
+        bind "H" { VisualMode "Top"; }
+        bind "L" { VisualMode "Bottom"; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
         bind "Ctrl f" "PageDown" { VisualMode "PageDown"; }
         bind "Ctrl b" "PageUp" { VisualMode "PageUp"; }
         bind "Ctrl d" { VisualMode "HalfPageDown"; }
@@ -133,8 +136,8 @@ keybinds {
         bind "p" { VisualMode "SearchPrevious"; }
         bind "v" { VisualMode "ToggleVisualChar"; }
         bind "V" { VisualMode "ToggleVisualLine"; }
-        bind "W" { VisualMode "SelectWord"; }
-        bind "y" "Enter" { VisualMode "Yank"; SwitchToMode "Normal"; }
+        bind "y" { VisualMode "YankLine"; }
+        bind "Enter" { VisualMode "Yank"; SwitchToMode "Normal"; }
     }
     search {
         bind "{primary} s" { SwitchToMode "Normal"; }
@@ -156,8 +159,8 @@ keybinds {
         bind "v" { SwitchToMode "Visual"; }
     }
     entersearch {
-        bind "Ctrl c" "Esc" { SwitchToMode "Scroll"; }
-        bind "Enter" { SwitchToMode "Search"; }
+        bind "Ctrl c" "Esc" { SwitchToMode "Visual"; }
+        bind "Enter" { SwitchToMode "Visual"; }
     }
     renametab {
         bind "Ctrl c" { SwitchToMode "Normal"; }

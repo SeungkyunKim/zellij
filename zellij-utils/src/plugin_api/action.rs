@@ -2700,7 +2700,7 @@ impl From<ProtobufVisualModeCommand> for VisualModeCommand {
             ProtobufVisualModeCommand::SearchPrevious => VisualModeCommand::SearchPrevious,
             ProtobufVisualModeCommand::ToggleVisualChar => VisualModeCommand::ToggleVisualChar,
             ProtobufVisualModeCommand::ToggleVisualLine => VisualModeCommand::ToggleVisualLine,
-            ProtobufVisualModeCommand::SelectWord => VisualModeCommand::SelectWord,
+            ProtobufVisualModeCommand::YankLine => VisualModeCommand::YankLine,
             ProtobufVisualModeCommand::Yank => VisualModeCommand::Yank,
         }
     }
@@ -2729,7 +2729,7 @@ impl From<VisualModeCommand> for ProtobufVisualModeCommand {
             VisualModeCommand::SearchPrevious => ProtobufVisualModeCommand::SearchPrevious,
             VisualModeCommand::ToggleVisualChar => ProtobufVisualModeCommand::ToggleVisualChar,
             VisualModeCommand::ToggleVisualLine => ProtobufVisualModeCommand::ToggleVisualLine,
-            VisualModeCommand::SelectWord => ProtobufVisualModeCommand::SelectWord,
+            VisualModeCommand::YankLine => ProtobufVisualModeCommand::YankLine,
             VisualModeCommand::Yank => ProtobufVisualModeCommand::Yank,
         }
     }
